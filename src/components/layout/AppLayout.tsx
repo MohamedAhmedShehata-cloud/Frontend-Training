@@ -13,6 +13,7 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react"
+import { routePaths } from "@/app/routePaths"
 
 type NavItem = { label: string; to: string; icon: LucideIcon; end?: boolean }
 type NavGroup = { title: string; items: NavItem[] }
@@ -21,23 +22,23 @@ const navGroups: NavGroup[] = [
   {
     title: "Main",
     items: [
-      { label: "Dashboard", to: "/", icon: LayoutDashboard, end: true },
-      { label: "Customers", to: "/customer", icon: Users },
-      { label: "Orders", to: "/orders", icon: ShoppingCart },
-      { label: "Invoices", to: "/invoices", icon: Receipt },
+      { label: "Dashboard", to: routePaths.dashboard, icon: LayoutDashboard, end: true },
+      { label: "Customers", to: routePaths.customers, icon: Users },
+      { label: "Orders", to: routePaths.orders, icon: ShoppingCart },
+      { label: "Invoices", to: routePaths.invoices, icon: Receipt },
     ],
   },
   {
     title: "Insights",
     items: [
-      { label: "Analytics", to: "/analytics", icon: BarChart3 },
-      { label: "Segments", to: "/segments", icon: Tags },
-      { label: "Feedback", to: "/feedback", icon: MessageSquare },
+      { label: "Analytics", to: routePaths.analytics, icon: BarChart3 },
+      { label: "Segments", to: routePaths.segments, icon: Tags },
+      { label: "Feedback", to: routePaths.feedback, icon: MessageSquare },
     ],
   },
   {
     title: "Account",
-    items: [{ label: "Settings", to: "/settings", icon: Settings }],
+    items: [{ label: "Settings", to: routePaths.settings, icon: Settings }],
   },
 ]
 
