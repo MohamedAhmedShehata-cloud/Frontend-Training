@@ -1,42 +1,97 @@
 import { Outlet } from "react-router-dom"
 import {
+  ArrowRightIcon,
   Bell,
   LogOut,
+  Menu,
   Search,
+  UserRound,
+  X,
 } from "lucide-react"
 import { navGroups } from "@/constants/sidebarNavigation"
 import { SidebarLink, sidebarLinkBase } from "@/helpers/SidebarLink"
 import { useState } from "react"
 
 function AppLayout() {
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState(false)
   return (
-    <div className="flex h-screen gap-2 p-2">
+    <div className="relative flex h-screen gap-2 overflow-hidden p-2">
+      <button
+        type="button"
+        aria-label="Close sidebar"
+        aria-hidden={!open}
+        tabIndex={open ? 0 : -1}
+        onClick={() => setOpen(false)}
+        className={`fixed inset-0 z-30 bg-black/50 transition-opacity duration-300 md:hidden ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
+
       {/* ───────── Sidebar ───────── */}
-      <aside className="h-full w-72 shrink-0 rounded-2xl bg-surface relative">
-        <div className="flex h-full flex-col gap-6 p-4">
+      <aside
+        className={`fixed inset-y-2 left-0 z-40 w-72 overflow-hidden rounded-2xl bg-surface transition-transform duration-300 ease-in-out md:relative md:inset-auto md:left-auto md:h-full md:shrink-0 md:translate-x-0 md:transition-[width] md:overflow-visible ${
+          open
+            ? "translate-x-0 md:w-72"
+            : "-translate-x-full md:w-20"
+        }`}
+      >
+        <div
+          className={`flex h-full flex-col ${
+            open
+              ? "w-72 gap-6 p-4 md:transition-[width,padding] md:duration-300"
+              : "w-72 gap-4 p-4 md:w-20 md:gap-4 md:p-2 md:transition-[width,padding] md:duration-300"
+          }`}
+        >
           {/* Logo (fixed top) */}
-          <div className="px-3">
-            <h2 className="text-xl font-semibold text-nowrap text-foreground">
-              Customers Dashboard.
-            </h2>
-            <p className="text-sm text-muted-foreground">Your way to manage</p>
+          <div className={`shrink-0 ${open ? "px-3" : "flex justify-center md:px-0"}`}>
+            {open ? (
+              <>
+                <div className="flex items-start justify-between gap-2">
+                  <h2 className="min-w-0 wrap-break-word text-xl font-semibold leading-tight text-foreground">
+                    Customers Dashboard.
+                  </h2>
+                  <button
+                    type="button"
+                    aria-label="Close sidebar"
+                    onClick={() => setOpen(false)}
+                    className="grid size-10 shrink-0 place-items-center rounded-xl bg-secondary text-foreground outline-none transition-colors hover:bg-border focus-visible:ring-2 focus-visible:ring-ring md:hidden"
+                  >
+                    <X className="size-5" />
+                  </button>
+                </div>
+                <p className="text-sm text-muted-foreground">Your way to manage</p>
+              </>
+            ) : (
+              <div
+                aria-label="Customers Dashboard"
+                title="Customers Dashboard"
+                className="hidden size-10 place-items-center rounded-xl bg-primary text-primary-foreground md:grid"
+              >
+                <UserRound className="size-5" />
+              </div>
+            )}
           </div>
 
           {/* Nav */}
           <nav
             aria-label="Main"
-            className="custom-scroll -mr-2 flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto pr-2"
+            className={`custom-scroll flex min-h-0 flex-1 flex-col overflow-y-auto ${
+              open ? "-mr-2 gap-6 pr-2" : "gap-4 md:gap-3"
+            }`}
           >
             {navGroups.map((group) => (
               <div key={group.title}>
-                <p className="mb-2 px-3 text-xs font-medium tracking-wide text-muted-foreground">
+                <p
+                  className={`mb-2 px-3 text-xs font-medium tracking-wide text-muted-foreground ${
+                    open ? "" : "md:hidden"
+                  }`}
+                >
                   {group.title}
                 </p>
                 <ul className="flex flex-col gap-1">
                   {group.items.map((item) => (
                     <li key={item.to}>
-                      <SidebarLink {...item} />
+                      <SidebarLink {...item} collapsed={!open} />
                     </li>
                   ))}
                 </ul>
@@ -48,13 +103,17 @@ function AppLayout() {
           <div className="flex flex-col gap-3">
             <button
               type="button"
-              className={`${sidebarLinkBase} text-muted-foreground hover:bg-secondary hover:text-destructive`}
+              aria-label="Logout"
+              title={!open ? "Logout" : undefined}
+              className={`${sidebarLinkBase} text-muted-foreground hover:bg-secondary hover:text-destructive ${
+                open ? "" : "md:justify-center md:px-0"
+              }`}
             >
               <LogOut className="size-5 shrink-0" strokeWidth={1.75} />
-              Logout
+              {open && <span>Logout</span>}
             </button>
 
-            <div className="rounded-2xl bg-accent p-4 text-accent-foreground">
+            <div className={`rounded-2xl bg-accent p-4 text-accent-foreground ${open ? "" : "hidden"}`}>
               <h3 className="text-lg font-semibold">Customer limit</h3>
               <p className="mb-3 text-sm opacity-80">
                 1,240 of 5,000 customers used
@@ -79,11 +138,36 @@ function AppLayout() {
             </div>
           </div>
         </div>
+        <button
+          type="button"
+          aria-label={open ? "Collapse sidebar" : "Expand sidebar"}
+          aria-expanded={open}
+          onClick={() => setOpen((isOpen) => !isOpen)}
+          className="absolute right-0 top-8 z-50 hidden size-8 translate-x-1/2 place-items-center rounded-full border border-border bg-secondary text-foreground shadow-md outline-none transition-colors hover:bg-border focus-visible:ring-2 focus-visible:ring-ring md:grid"
+        >
+          <ArrowRightIcon
+            className={`size-4 transition-transform duration-300 ${
+              open ? "rotate-180" : ""
+            }`}
+          />
+        </button>
       </aside>
 
       {/* ───────── Content ───────── */}
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <header className="flex items-center justify-between gap-4 rounded-2xl bg-surface px-4 py-3">
+          <button
+            type="button"
+            aria-label={open ? "Close sidebar" : "Open sidebar"}
+            aria-expanded={open}
+            onClick={() => setOpen((isOpen) => !isOpen)}
+            className={`relative z-50 grid size-10 shrink-0 place-items-center rounded-xl bg-secondary text-foreground outline-none transition-colors hover:bg-border focus-visible:ring-2 focus-visible:ring-ring md:static md:z-auto md:hidden ${
+              open ? "hidden" : ""
+            }`}
+          >
+            <Menu className="size-5" />
+          </button>
+
           <label className="relative w-full max-w-md">
             <span className="sr-only">Search</span>
             <Search
