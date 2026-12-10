@@ -11,7 +11,8 @@ const router = createBrowserRouter([
   {
     element: <AppLayout />,
     children: [
-      { index: true, element: <CustomersPage /> },
+      { index: true, element: <SectionPage title="Dashboard" /> },
+      { path: 'customer', element: <CustomersPage /> },
       { path: 'customers', element: <CustomersPage /> },
       { path: 'customers/new', element: <CustomerFormPage /> },
       { path: 'customers/:customerId', element: <CustomerDetailsPage /> },

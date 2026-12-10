@@ -22,7 +22,7 @@ const navGroups: NavGroup[] = [
     title: "Main",
     items: [
       { label: "Dashboard", to: "/", icon: LayoutDashboard, end: true },
-      { label: "Customers", to: "/customers", icon: Users },
+      { label: "Customers", to: "/customer", icon: Users },
       { label: "Orders", to: "/orders", icon: ShoppingCart },
       { label: "Invoices", to: "/invoices", icon: Receipt },
     ],
@@ -173,7 +173,6 @@ function AppLayout() {
         </header>
 
         <main className="custom-scroll min-h-0 flex-1 overflow-y-auto rounded-2xl bg-surface p-4">
-          <h1 className="mb-4 text-2xl font-semibold">Customers</h1>
           <Outlet />
         </main>
       </div>
