@@ -22,6 +22,7 @@ export const router = createBrowserRouter([
       { path: routePaths.analytics, element: <SectionPage title="Analytics" /> },
       { path: routePaths.segments, element: <SectionPage title="Segments" /> },
       { path: routePaths.feedback, element: <SectionPage title="Feedback" /> },
+      { path: routePaths.profile, element: <SectionPage title="Profile" /> },
       { path: routePaths.settings, element: <SectionPage title="Settings" /> },
       { path: '*', element: <NotFoundPage /> },
     ],

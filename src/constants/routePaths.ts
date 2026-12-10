@@ -10,5 +10,6 @@ export const routePaths = {
   analytics: '/analytics',
   segments: '/segments',
   feedback: '/feedback',
+  profile: '/profile',
   settings: '/settings',
 } as const

@@ -6,6 +6,7 @@ import {
   Settings,
   ShoppingCart,
   Tags,
+  UserRound,
   Users,
   type LucideIcon,
 } from 'lucide-react'
@@ -43,6 +44,9 @@ export const navGroups: NavGroup[] = [
   },
   {
     title: 'Account',
-    items: [{ label: 'Settings', to: routePaths.settings, icon: Settings }],
+    items: [
+      { label: 'Profile', to: routePaths.profile, icon: UserRound },
+      { label: 'Settings', to: routePaths.settings, icon: Settings },
+    ],
   },
 ]

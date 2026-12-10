@@ -6,12 +6,14 @@ import {
 } from "lucide-react"
 import { navGroups } from "@/constants/sidebarNavigation"
 import { SidebarLink, sidebarLinkBase } from "@/helpers/SidebarLink"
+import { useState } from "react"
 
 function AppLayout() {
+  const [open, setOpen] = useState(0);
   return (
     <div className="flex h-screen gap-2 p-2">
       {/* ───────── Sidebar ───────── */}
-      <aside className="h-full w-72 shrink-0 rounded-2xl bg-surface">
+      <aside className="h-full w-72 shrink-0 rounded-2xl bg-surface relative">
         <div className="flex h-full flex-col gap-6 p-4">
           {/* Logo (fixed top) */}
           <div className="px-3">
