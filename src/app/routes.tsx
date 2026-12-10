@@ -5,7 +5,7 @@ import CustomerFormPage from '../features/customers/pages/CustomerFormPage'
 import CustomersPage from '../features/customers/pages/CustomersPage'
 import NotFoundPage from '../pages/NotFoundPage'
 import SectionPage from '../pages/SectionPage'
-import { routePaths } from './routePaths'
+import { routePaths } from '../constants/routePaths'
 
 export const router = createBrowserRouter([
   {

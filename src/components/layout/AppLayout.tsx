@@ -1,72 +1,11 @@
-import { NavLink, Outlet } from "react-router-dom"
+import { Outlet } from "react-router-dom"
 import {
-  BarChart3,
   Bell,
-  LayoutDashboard,
   LogOut,
-  MessageSquare,
-  Receipt,
   Search,
-  Settings,
-  ShoppingCart,
-  Tags,
-  Users,
-  type LucideIcon,
 } from "lucide-react"
-import { routePaths } from "@/app/routePaths"
-
-type NavItem = { label: string; to: string; icon: LucideIcon; end?: boolean }
-type NavGroup = { title: string; items: NavItem[] }
-
-const navGroups: NavGroup[] = [
-  {
-    title: "Main",
-    items: [
-      { label: "Dashboard", to: routePaths.dashboard, icon: LayoutDashboard, end: true },
-      { label: "Customers", to: routePaths.customers, icon: Users },
-      { label: "Orders", to: routePaths.orders, icon: ShoppingCart },
-      { label: "Invoices", to: routePaths.invoices, icon: Receipt },
-    ],
-  },
-  {
-    title: "Insights",
-    items: [
-      { label: "Analytics", to: routePaths.analytics, icon: BarChart3 },
-      { label: "Segments", to: routePaths.segments, icon: Tags },
-      { label: "Feedback", to: routePaths.feedback, icon: MessageSquare },
-    ],
-  },
-  {
-    title: "Account",
-    items: [{ label: "Settings", to: routePaths.settings, icon: Settings }],
-  },
-]
-
-const linkBase =
-  "relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium " +
-  "transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring"
-
-function SidebarLink({ label, to, icon: Icon, end }: NavItem) {
-  return (
-    <NavLink
-      to={to}
-      end={end}
-      className={({ isActive }) =>
-        [
-          linkBase,
-          isActive
-            ? // Active: background + left bar
-            "bg-active text-foreground before:absolute before:left-0 before:top-2 before:bottom-2 before:w-1 before:rounded-full before:bg-primary"
-            : // Default + hover
-            "text-muted-foreground hover:bg-secondary hover:text-foreground",
-        ].join(" ")
-      }
-    >
-      <Icon className="size-5 shrink-0" strokeWidth={1.75} />
-      <span className="truncate">{label}</span>
-    </NavLink>
-  )
-}
+import { navGroups } from "@/constants/sidebarNavigation"
+import { SidebarLink, sidebarLinkBase } from "@/helpers/SidebarLink"
 
 function AppLayout() {
   return (
@@ -82,7 +21,7 @@ function AppLayout() {
             <p className="text-sm text-muted-foreground">Your way to manage</p>
           </div>
 
-          {/* Nav (the only part that scrolls) */}
+          {/* Nav */}
           <nav
             aria-label="Main"
             className="custom-scroll -mr-2 flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto pr-2"
@@ -103,11 +42,11 @@ function AppLayout() {
             ))}
           </nav>
 
-          {/* Bottom section (fixed bottom) */}
+          {/* Bottom section  */}
           <div className="flex flex-col gap-3">
             <button
               type="button"
-              className={`${linkBase} text-muted-foreground hover:bg-secondary hover:text-destructive`}
+              className={`${sidebarLinkBase} text-muted-foreground hover:bg-secondary hover:text-destructive`}
             >
               <LogOut className="size-5 shrink-0" strokeWidth={1.75} />
               Logout
